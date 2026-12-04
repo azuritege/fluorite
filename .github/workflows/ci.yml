@@ -31,6 +31,30 @@ jobs:
           name: pkg
           path: pkg
 
+  dist:
+    # Pushes the built package to the `dist` branch on every push to main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pkg
+          path: pkg
+
+      - name: Push to dist branch
+        working-directory: pkg
+        run: |
+          rm -f .gitignore # wasm-pack generates one that ignores everything
+          git init -b dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Build from ${GITHUB_SHA}"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" dist
+
   publish:
     # Only runs when a version tag like v0.1.0 is pushed
     if: startsWith(github.ref, 'refs/tags/v')

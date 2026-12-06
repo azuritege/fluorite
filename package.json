@@ -1,0 +1,27 @@
+{
+  "name": "@azuritege/fluorite",
+  "type": "module",
+  "description": "The core for Azurite",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azuritege/fluorite.git"
+  },
+  "files": [
+    "fluorite_bg.wasm",
+    "fluorite.js",
+    "fluorite_bg.js",
+    "fluorite.d.ts"
+  ],
+  "main": "fluorite.js",
+  "types": "fluorite.d.ts",
+  "sideEffects": [
+    "./fluorite.js",
+    "./snippets/*"
+  ],
+  "keywords": [
+    "game-development",
+    "webassembly"
+  ]
+}
